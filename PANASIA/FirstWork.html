@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host 파일 수정</title>
+  <link rel="stylesheet" href="../../Basic.css">
+</head>
+<body>
+  <h1>파나시아 운영서버 임시 연결 ( Go Live 전까지 ) </h1>
+  <div class="WordSection1">
+    <li>본인 컴퓨터의 Host File 수정 </li>
+    <ul>
+      <li>HOST 파일 수정이 안됄 경우 디지털 혁신팀에 문의 바랍니다.  </li>
+
+      <Li>본인 컴퓨터의 화면 좌측 시작화면 옆 찾기 에서 "Note" 라고 입력합니다.  </Li>
+      <li>메모장이 보일것입니다.</li>
+      <img src="./Open_note_pad_in_Admin.png" alt="" width="300">
+      <br>
+      <li>메모장에서 마우스 우측버튼을 눌러 관리자 모드로 실행합니다. </li>     
+      <img src="./Open_note_pad_in_Admin_01.png" alt="" width="400"> 
+      <li>파일 -> 열기를 선택하여 경로에 아래 경로를 복사해 넣습니다.</li>
+      <li>경로 : <span class="emp">C:\Windows\System32\drivers\etc</span>  </li>
+      <li>텍스트 문서를 "모든 파일" 로 선택한다.</li>
+      <img src="./note_pad_file_open.png" alt="" width="800"> <br>
+      <img src="./note_pad_file_open_002.png" alt="" width="600">
+      <li>"hosts"  File을 선택합니다. (확장자가 없는 파일입니다.)  </li>
+      <img src="./note_pad_file_open_003.png" alt="" width="600" >
+
+      <li>해당 경로를 등록해 주어야지만 신 PLM 서버에 접속이 가능합니다.</li>
+      <img src="./Hosts__file_sample.png" alt="">
+      <p>## 운영서버 ( DNS 설정하기전 )
+      172.25.10.81 PLM-APP-SVR <br>
+      172.25.10.81 plm.worldpanasia.com <br>
+
+      172.25.10.81 untrusted.plm.worldpanasia.com
+      </p>
+
+      <li>수정하고 저장하실때  특정 백신프로그램이  파일이 바뀌었다고 원상복구하려고 할 수도 있습니다 </li>
+      <li>이때 원상복구를 하지 않겠다고 응답을 하셔야 정상적으로 아래 Link에 접속하실수 있습니다. </li>
+
+
+  </div>
+
+</body>
+</html>
