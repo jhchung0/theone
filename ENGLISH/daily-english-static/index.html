@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f1">
+  <title>하루 영어 | 매일 만나는 영어</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" aria-label="하루 영어"><span class="brand-mark" aria-hidden="true">a<span>·</span></span><span>하루 영어<small>DAILY ENGLISH</small></span></div>
+      <div id="account-actions" class="account-actions" hidden><span id="header-name" class="header-name"></span><button id="logout" class="header-button" type="button">다른 이름 / 로그아웃 <span aria-hidden="true">↗</span></button></div>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="home-view" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE ENGLISH, EVERY DAY</p>
+        <h1 id="welcome-title">하루 한 장,<br><em>영어가 쌓이는 시간.</em></h1>
+        <p class="lead">하루 두 챕터, 가벼운 마음으로 시작해요.<br>나만의 기록은 이름과 암호로 열 수 있어요.</p>
+        <div class="welcome-decoration" aria-hidden="true"><span>✳</span><span>little by little<br>every single day.</span></div>
+      </div>
+      <div class="home-grid">
+        <section class="panel new-profile" aria-labelledby="new-title">
+          <div class="panel-icon" aria-hidden="true">✳</div>
+          <p class="section-kicker">01 / GET STARTED</p>
+          <h2 id="new-title">처음 오셨나요?</h2>
+          <p class="panel-desc">이름과 암호를 등록하고 시작해 보세요.</p>
+          <form id="register-form" novalidate>
+            <label for="register-name">이름</label>
+            <input id="register-name" name="name" type="text" maxlength="40" autocomplete="username" placeholder="사용할 이름" required>
+            <label for="register-password">암호</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="기억할 수 있는 암호" required>
+            <p class="field-help">암호는 4자 이상이에요. 잊으면 복구할 수 없어요.</p>
+            <button id="register-button" class="primary-button full-button" type="submit">시작하기 <span aria-hidden="true">→</span></button>
+            <p id="register-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="panel existing-profile" aria-labelledby="existing-title">
+          <div class="section-heading"><div><p class="section-kicker">02 / WELCOME BACK</p><h2 id="existing-title">이어서 학습하기</h2></div><span class="outline-icon" aria-hidden="true">↗</span></div>
+          <p class="panel-desc">저장된 이름을 선택하고 암호를 입력해 주세요.</p>
+          <div id="profile-list" class="profile-list" aria-live="polite"></div>
+          <form id="login-form" class="login-form" hidden novalidate>
+            <p class="selected-label">선택한 이름 <strong id="selected-name"></strong></p>
+            <label for="login-password">등록한 암호</label>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="암호를 입력해 주세요" required>
+            <button id="login-button" class="primary-button full-button" type="submit">기록 열기 <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <section class="transfer-panel" aria-labelledby="import-title">
+        <div><p class="section-kicker">TAKE YOUR PROGRESS WITH YOU</p><h2 id="import-title">다른 곳의 기록을 가져올까요?</h2><p class="panel-desc">내보낸 텍스트 파일을 선택해 이 브라우저에 가져오세요.</p></div>
+        <form id="import-form" class="import-form" novalidate>
+          <label for="import-file">기록 파일 (.txt 또는 JSON)</label>
+          <input id="import-file" type="file" accept=".txt,.json,text/plain,application/json" required>
+          <label for="import-password">백업 암호 또는 새 암호</label>
+          <input id="import-password" type="password" autocomplete="new-password" placeholder="암호를 입력해 주세요" required>
+          <p class="field-help">암호화 백업은 기존 암호를, 이전 앱의 평문 기록은 새로 사용할 4자 이상 암호를 입력해 주세요.</p>
+          <button id="import-button" class="secondary-button full-button" type="submit">파일 가져오기 <span aria-hidden="true">↗</span></button>
+          <p id="import-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <aside class="privacy-note" aria-labelledby="privacy-title"><span class="note-symbol" aria-hidden="true">i</span><div><h2 id="privacy-title">기록을 안전하게 보관하려면</h2><p>서버 없이 기록은 이 브라우저와 기기에 저장돼요. 브라우저 데이터를 지우면 기록도 사라져요. 지원 브라우저에서는 학습 화면에서 폴더를 선택해 기록을 저장할 수 있으나, 다시 접속할 때마다 폴더를 선택해야 하고 일부 휴대폰에서는 지원되지 않아요. 기기 간 자동 동기화는 불가하므로 다른 브라우저나 기기로 옮길 때는 텍스트 내보내기·가져오기를 이용해 주세요. 이름은 이 기기에 표시되며, 암호를 잊으면 복구할 수 없어요. 같은 이름을 여러 탭에서 동시에 편집하지 마세요.</p></div></aside>
+      <p class="home-note"><span aria-hidden="true">✦</span> 매일 조금씩, 나만의 속도로.</p>
+    </section>
+
+    <section id="study-view" aria-labelledby="day-heading" hidden>
+      <div class="study-intro"><div><p class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAILY PRACTICE</p><h1>오늘도, 한 문장씩.</h1><p id="lesson-title" class="study-subtitle"></p></div><div class="study-stamp" aria-hidden="true">A little<br>every day <span>✳</span></div></div>
+      <div id="lesson-error" class="notice error-notice" role="alert" hidden></div>
+      <div id="study-content" hidden>
+        <section class="progress-panel" aria-labelledby="progress-title">
+          <div class="progress-top"><div><p class="section-kicker light-kicker">MY PROGRESS</p><h2 id="progress-title">나의 학습 기록</h2></div><span class="progress-symbol" aria-hidden="true">✳</span></div>
+          <div class="progress-numbers"><strong id="overall-percent">0%</strong><span id="overall-count">0 / 0 문장</span></div>
+          <div class="progress-track" id="overall-progress" role="progressbar" aria-label="전체 학습 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+          <div class="save-row"><div class="save-copy"><span id="save-indicator" class="save-dot" aria-hidden="true"></span><span id="save-status" role="status" aria-live="polite">저장됨</span></div><button id="save-button" class="save-button" type="button">기록 저장</button></div>
+          <p id="save-detail" class="save-detail" role="status" hidden></p>
+          <form id="reload-form" class="reload-form" hidden novalidate><label for="reload-password">저장된 기록을 다시 열기 위한 암호</label><input id="reload-password" type="password" autocomplete="current-password" placeholder="등록한 암호"><button id="reload-button" class="save-button" type="submit">저장된 기록 다시 열기</button><p id="reload-message" class="save-detail" role="status" aria-live="polite"></p></form>
+          <div class="progress-actions"><button id="export-button" class="export-button" type="button">내 기록 내보내기 <span aria-hidden="true">↗</span></button><button id="folder-button" class="export-button" type="button">기록 폴더 연결 <span aria-hidden="true">↗</span></button></div>
+          <p id="folder-status" class="progress-hint" role="status" aria-live="polite">선택한 폴더에 텍스트로도 저장할 수 있어요. 다시 접속할 때마다 선택해야 하며, 일부 휴대폰에서는 지원하지 않아요.</p>
+        </section>
+        <nav class="day-navigation" aria-label="학습 일차 이동"><button id="prev-day" class="nav-button" type="button" aria-label="이전 일차">← <span>이전</span></button><div class="day-select-wrap"><label for="day-select">DAY</label><select id="day-select" aria-label="학습 일차 선택"></select><span class="select-chevron" aria-hidden="true">⌄</span></div><button id="next-day" class="nav-button" type="button" aria-label="다음 일차"><span>다음</span> →</button></nav>
+        <section class="day-section" aria-labelledby="day-heading"><div class="day-heading-row"><div><p id="day-label" class="section-kicker">TODAY’S LESSON</p><h2 id="day-heading">Day 01</h2><p class="day-description">읽고 익힌 문장을 체크해 주세요.</p></div><div class="day-count"><strong id="day-checked">0 / 0</strong><span>오늘의 문장</span></div></div><div id="chapters"></div></section>
+        <div class="bottom-nav"><button id="bottom-prev" class="secondary-button" type="button">← 이전 일차</button><button id="bottom-next" class="primary-button" type="button">다음 일차 →</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div>하루 영어 <span>·</span> 작은 습관이 만드는 변화</div><span>MADE FOR YOUR EVERY DAY</span></footer>
+</body>
+</html>
